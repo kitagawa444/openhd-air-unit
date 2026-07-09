@@ -1,0 +1,146 @@
+diff --git a/Makefile b/Makefile
+index 289f41f..d954f67 100644
+--- a/Makefile
++++ b/Makefile
+@@ -3,6 +3,7 @@ EXTRA_CFLAGS += $(USER_EXTRA_CFLAGS)
+ EXTRA_CFLAGS += -O2
+ #EXTRA_CFLAGS += -O3
+ EXTRA_CFLAGS += -Wno-address
++EXTRA_CFLAGS += -Wno-error=implicit-fallthrough
+ #EXTRA_CFLAGS += -Wno-stringop-overread
+ #EXTRA_CFLAGS += -pedantic
+ #EXTRA_CFLAGS += -Wshadow -Wpointer-arith -Wcast-qual -Wstrict-prototypes -Wmissing-prototypes
+@@ -2548,4 +2549,3 @@ clean:
+ 	rm -fr *.mod.c *.mod *.o .*.cmd *.ko *~
+ 	rm -fr .tmp_versions
+ endif
+-
+diff --git a/include/rtw_version.h b/include/rtw_version.h
+index 8fb51be..e4cf867 100644
+--- a/include/rtw_version.h
++++ b/include/rtw_version.h
+@@ -1 +1 @@
+-#define DRIVERVERSION "v5.13.1_ohd_THIS_IS_DIRTY"
++#define DRIVERVERSION "v5.13.1_ohd_111d1f2"
+diff --git a/os_dep/linux/ioctl_cfg80211.c b/os_dep/linux/ioctl_cfg80211.c
+index be798a6..59192e5 100644
+--- a/os_dep/linux/ioctl_cfg80211.c
++++ b/os_dep/linux/ioctl_cfg80211.c
+@@ -19,6 +19,16 @@
+ 
+ #ifdef CONFIG_IOCTL_CFG80211
+ 
++/*
++ * This 5.15 Khadas kernel backports newer cfg80211/MLO interfaces while
++ * keeping an older LINUX_VERSION_CODE, so feature checks are needed in
++ * addition to version checks.
++ */
++#if defined(IEEE80211_MLD_MAX_NUM_LINKS) && defined(ANDROID_BACKPORT_RESERVED) && \
++	(LINUX_VERSION_CODE < KERNEL_VERSION(6, 1, 0))
++#define RTW_CFG80211_ANDROID_MLO_BACKPORT 1
++#endif
++
+ #ifndef DBG_RTW_CFG80211_STA_PARAM
+ #define DBG_RTW_CFG80211_STA_PARAM 0
+ #endif
+@@ -469,7 +479,9 @@ u8 rtw_cfg80211_ch_switch_notify(_adapter *adapter, u8 ch, u8 bw, u8 offset,
+ 
+ #if (LINUX_VERSION_CODE >= KERNEL_VERSION(3, 19, 0))
+ 	if (started) {
+-#if (LINUX_VERSION_CODE >= KERNEL_VERSION(6, 9, 0))
++#if defined(RTW_CFG80211_ANDROID_MLO_BACKPORT)
++		cfg80211_ch_switch_started_notify(adapter->pnetdev, &chdef, 0, 0, false, 0);
++#elif (LINUX_VERSION_CODE >= KERNEL_VERSION(6, 9, 0))
+ 	cfg80211_ch_switch_notify(adapter->pnetdev, &chdef, 0);
+ #elif (LINUX_VERSION_CODE >= KERNEL_VERSION(6, 3, 0))
+ 	cfg80211_ch_switch_notify(adapter->pnetdev, &chdef, 0, 0);
+@@ -500,6 +512,8 @@ u8 rtw_cfg80211_ch_switch_notify(_adapter *adapter, u8 ch, u8 bw, u8 offset,
+ 	cfg80211_ch_switch_notify(adapter->pnetdev, &chdef, 0);
+ #elif (LINUX_VERSION_CODE >= KERNEL_VERSION(6, 3, 0))
+ 	cfg80211_ch_switch_notify(adapter->pnetdev, &chdef, 0, 0);
++#elif defined(RTW_CFG80211_ANDROID_MLO_BACKPORT)
++	cfg80211_ch_switch_notify(adapter->pnetdev, &chdef, 0, 0);
+ #elif (LINUX_VERSION_CODE >= KERNEL_VERSION(5, 19, 2))
+ 	cfg80211_ch_switch_notify(adapter->pnetdev, &chdef, 0);
+ #else
+@@ -1168,7 +1182,7 @@ check_bss:
+ 		#endif
+ 
+ 		#if LINUX_VERSION_CODE >= KERNEL_VERSION(4, 12, 0)
+-		#if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 0, 0)
++		#if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 0, 0) || defined(RTW_CFG80211_ANDROID_MLO_BACKPORT)
+ 		roam_info.links[0].bssid = cur_network->network.MacAddress;
+ 		#else
+ 		roam_info.bssid = cur_network->network.MacAddress;
+@@ -1932,7 +1946,7 @@ exit:
+ }
+ 
+ static int cfg80211_rtw_add_key(struct wiphy *wiphy, struct net_device *ndev
+-#if (LINUX_VERSION_CODE >= KERNEL_VERSION(6, 1, 0))
++#if (LINUX_VERSION_CODE >= KERNEL_VERSION(6, 1, 0)) || defined(RTW_CFG80211_ANDROID_MLO_BACKPORT)
+ 	, int link_id
+ #endif
+ 	, u8 key_index
+@@ -2097,7 +2111,7 @@ addkey_end:
+ }
+ 
+ static int cfg80211_rtw_get_key(struct wiphy *wiphy, struct net_device *ndev
+-#if (LINUX_VERSION_CODE >= KERNEL_VERSION(6, 1, 0))
++#if (LINUX_VERSION_CODE >= KERNEL_VERSION(6, 1, 0)) || defined(RTW_CFG80211_ANDROID_MLO_BACKPORT)
+ 	, int link_id
+ #endif
+ 	, u8 keyid
+@@ -2288,7 +2302,7 @@ exit:
+ }
+ 
+ static int cfg80211_rtw_del_key(struct wiphy *wiphy, struct net_device *ndev,
+-#if (LINUX_VERSION_CODE >= KERNEL_VERSION(6, 1, 0))
++#if (LINUX_VERSION_CODE >= KERNEL_VERSION(6, 1, 0)) || defined(RTW_CFG80211_ANDROID_MLO_BACKPORT)
+ 				int link_id,
+ #endif
+ #if (LINUX_VERSION_CODE >= KERNEL_VERSION(2, 6, 37)) || defined(COMPAT_KERNEL_RELEASE)
+@@ -2311,7 +2325,7 @@ static int cfg80211_rtw_del_key(struct wiphy *wiphy, struct net_device *ndev,
+ }
+ 
+ static int cfg80211_rtw_set_default_key(struct wiphy *wiphy, struct net_device *ndev,
+-#if (LINUX_VERSION_CODE >= KERNEL_VERSION(6, 1, 0))
++#if (LINUX_VERSION_CODE >= KERNEL_VERSION(6, 1, 0)) || defined(RTW_CFG80211_ANDROID_MLO_BACKPORT)
+ 	int link_id,
+ #endif
+ 	u8 key_index
+@@ -2362,7 +2376,7 @@ static int cfg80211_rtw_set_default_key(struct wiphy *wiphy, struct net_device *
+ 
+ #if (LINUX_VERSION_CODE >= KERNEL_VERSION(2, 6, 30))
+ int cfg80211_rtw_set_default_mgmt_key(struct wiphy *wiphy, struct net_device *ndev,
+-#if (LINUX_VERSION_CODE >= KERNEL_VERSION(6, 1, 0))
++#if (LINUX_VERSION_CODE >= KERNEL_VERSION(6, 1, 0)) || defined(RTW_CFG80211_ANDROID_MLO_BACKPORT)
+ 	int link_id,
+ #endif
+ 	u8 key_index)
+@@ -5446,7 +5460,7 @@ static int cfg80211_rtw_change_beacon(struct wiphy *wiphy, struct net_device *nd
+ 	return ret;
+ }
+ 
+-#if (LINUX_VERSION_CODE >= KERNEL_VERSION(5, 19, 2))
++#if (LINUX_VERSION_CODE >= KERNEL_VERSION(5, 19, 2)) || defined(RTW_CFG80211_ANDROID_MLO_BACKPORT)
+ static int cfg80211_rtw_stop_ap(struct wiphy *wiphy, struct net_device *ndev, unsigned int link_id)
+ #else
+ static int cfg80211_rtw_stop_ap(struct wiphy *wiphy, struct net_device *ndev)
+@@ -6827,7 +6841,7 @@ exit:
+ #if (LINUX_VERSION_CODE >= KERNEL_VERSION(3, 8, 0))
+ static int cfg80211_rtw_get_channel(struct wiphy *wiphy,
+ 	struct wireless_dev *wdev,
+-#if (LINUX_VERSION_CODE >= KERNEL_VERSION(5, 19, 2))
++#if (LINUX_VERSION_CODE >= KERNEL_VERSION(5, 19, 2)) || defined(RTW_CFG80211_ANDROID_MLO_BACKPORT)
+ 	unsigned int link_id,
+ #endif
+ 	struct cfg80211_chan_def *chandef)
+@@ -10780,7 +10794,7 @@ void rtw_wdev_unregister(struct wireless_dev *wdev)
+ 	rtw_cfg80211_indicate_scan_done(adapter, _TRUE);
+ 
+ 	#if (LINUX_VERSION_CODE >= KERNEL_VERSION(3, 11, 0)) || defined(COMPAT_KERNEL_RELEASE)
+-	#if (LINUX_VERSION_CODE >= KERNEL_VERSION(5, 19, 2))
++	#if (LINUX_VERSION_CODE >= KERNEL_VERSION(5, 19, 2)) || defined(RTW_CFG80211_ANDROID_MLO_BACKPORT)
+ 	if (wdev->links[0].client.current_bss) {
+ 	#else
+ 	if (wdev->current_bss) {

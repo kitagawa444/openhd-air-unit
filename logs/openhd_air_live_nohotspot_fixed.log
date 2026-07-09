@@ -1,0 +1,260 @@
+[2026-07-08 23:55:30.469] [default] [warning] No suitable IP address found for DEVICE_IP_GND. Using default.
+[2026-07-08 23:55:30.470] [default] [warning] No suitable IP address found for DEVICE_IP_AIR. Using default.
+[2026-07-08 23:55:30.474] [default] [debug] Profile:[AIR]
+[2J[1;1H[2026-07-08 23:55:30.475] [default] [info] Using settings in [/usr/local/share/openhd/video/air_camera_generic.json]
+2.7.1-evo
+Built: Jul  8 2026 22:48:33
+Platform: UNKNOWN
+Camera: USB
+
+[94m  #######  ########  ######## ##    ## ##     ## ######## 
+ ##     ## ##     ## ##       ###   ## ##     ## ##     ##
+ ##     ## ##     ## ##       ####  ## ##     ## ##     ##
+ ##     ## ########  ######   ## ## ## ######### ##     ##
+ ##     ## ##        ##       ##  #### ##     ## ##     ##
+ ##     ## ##        ##       ##   ### ##     ## ##     ##
+  #######  ##        ######## ##    ## ##     ## ######## 
+[0m----------------------- [94mOpenSource[0m -----------------------
+
+----------------------- [32mAir Unit[0m -----------------------
+
+[2026-07-08 23:55:30.476] [default] [info] Using settings in [/usr/local/share/openhd/telemetry/air_settings.json]
+[2026-07-08 23:55:30.480] [mavsdk] [debug] Added parameter: InternalParameter{id:(FC_UART_CONN) value:(custom,DEFAULT)}
+[2026-07-08 23:55:30.480] [mavsdk] [debug] Added parameter: InternalParameter{id:(FC_UART_BAUD) value:(int32_t,115200)}
+[2026-07-08 23:55:30.480] [mavsdk] [debug] Added parameter: InternalParameter{id:(FC_UART_FLWCTL) value:(int32_t,0)}
+[2026-07-08 23:55:30.480] [mavsdk] [debug] Added parameter: InternalParameter{id:(FC_BATT_N_CELLS) value:(int32_t,0)}
+[2026-07-08 23:55:30.480] [mavsdk] [debug] Added parameter: InternalParameter{id:(FC_SYS_ID) value:(int32_t,1)}
+[2026-07-08 23:55:30.480] [mavsdk] [debug] Added parameter: InternalParameter{id:(OHD_UART_TLM) value:(custom,)}
+[2026-07-08 23:55:30.480] [mavsdk] [debug] Added parameter: InternalParameter{id:(OHD_UART_EN) value:(int32_t,1)}
+[2026-07-08 23:55:30.480] [mavsdk] [debug] Added parameter: InternalParameter{id:(OHD_UART_BAUD) value:(int32_t,115200)}
+[2026-07-08 23:55:30.480] [mavsdk] [debug] Added parameter: InternalParameter{id:(OHD_UART_FLW) value:(int32_t,0)}
+[2026-07-08 23:55:30.480] [mavsdk] [debug] Added parameter: InternalParameter{id:(UART_PRI_RC) value:(int32_t,3)}
+[2026-07-08 23:55:30.480] [mavsdk] [debug] Added parameter: InternalParameter{id:(UART_PRI_OHD) value:(int32_t,2)}
+[2026-07-08 23:55:30.481] [mavsdk] [debug] Added parameter: InternalParameter{id:(UART_PRI_FC) value:(int32_t,1)}
+[2026-07-08 23:55:30.481] [mavsdk] [debug] Added parameter: InternalParameter{id:(CONFIG_BOOT_AIR) value:(int32_t,1)}
+[2026-07-08 23:55:30.481] [default] [debug] TCPServer using channel:0 debug_mavlink_msg_packet_los:false
+[2026-07-08 23:55:30.481] [MTCPServer] [debug] created with 5760
+[2026-07-08 23:55:30.481] [default] [debug] No default serial mapping for this platform
+[2026-07-08 23:55:30.481] [default] [debug] fc_ser using channel:1 debug_mavlink_msg_packet_los:false
+[2026-07-08 23:55:30.481] [fc_ser] [info] created with HWOptions{dev/ttyS2, baud:115200, flow_control:0,  enable_debug:0}
+[2026-07-08 23:55:30.481] [fc_ser] [debug] start()-begin
+[2026-07-08 23:55:30.481] [fc_ser] [debug] start()-end
+[2026-07-08 23:55:30.481] [air_tele] [debug] Created AirTelemetry
+[2026-07-08 23:55:30.482] [fc_ser] [debug] UART not found!
+[2026-07-08 23:55:30.482] [default] [info] Using settings in [/usr/local/share/openhd/interface/networking_settings.json]
+[34mWaiting for wifi card(s)...[0m
+[2026-07-08 23:55:30.605] [interface] [debug] monitor_mode card(s):size:1{wlan2,}
+[2026-07-08 23:55:30.605] [interface] [debug] Hotspot card:wlan1
+[2026-07-08 23:55:30.605] [interface] [debug] takeover_cards_monitor_mode() begin
+[2026-07-08 23:55:30.605] [w_helper] [info] nmcli_set_device_managed_status wlan2 managed:false
+[2026-07-08 23:55:30.605] [default] [info] run command begin [nmcli device set wlan2 managed no]
+[2026-07-08 23:55:30.713] [w_helper] [info] rfkill_unblock_all
+[2026-07-08 23:55:30.713] [default] [info] run command begin [rfkill unblock all]
+[2026-07-08 23:55:31.719] [w_helper] [info] ip_link_set_card_state wlan2 up false
+[2026-07-08 23:55:31.720] [default] [info] run command begin [ip link set dev wlan2 down]
+[2026-07-08 23:55:31.744] [w_helper] [info] iw_enable_monitor_mode wlan2
+[2026-07-08 23:55:31.745] [default] [info] run command begin [iw dev wlan2 set monitor otherbss]
+[2026-07-08 23:55:31.754] [w_helper] [info] ip_link_set_card_state wlan2 up true
+[2026-07-08 23:55:31.754] [default] [info] run command begin [ip link set dev wlan2 up]
+[2026-07-08 23:55:31.762] [interface] [debug] takeover_cards_monitor_mode() end
+[2026-07-08 23:55:31.763] [wb_streams] [info] Broadcast cards:size:1{wlan2,}
+[2026-07-08 23:55:31.765] [default] [info] Using settings in [/usr/local/share/openhd/interface/wifibroadcast_settings.json]
+[2026-07-08 23:55:31.765] [wb_streams] [debug] Using key from file /usr/local/share/openhd/txrx.key
+[2026-07-08 23:55:31.766] [wb_streams] [debug] BW:20 MCS:2 SGI:false STBC:0 LDPC:false NO_ACK:true
+[2026-07-08 23:55:31.801] [wb_streams] [debug] apply_frequency_and_channel_width 5180Mhz RX:20Mhz TX:20Mhz
+[2026-07-08 23:55:31.901] [default] [debug] openhd_driver_set_frequency_and_channel_width wanted:5180@20Mhz, using channel override:36
+[2026-07-08 23:55:31.901] [w_helper] [info] DUMMY! iw_set_frequency_and_channel_width2 wlan2 5180Mhz HT20
+[2026-07-08 23:55:31.901] [default] [info] run command begin [iw dev wlan2 set freq 5180 HT20]
+[2026-07-08 23:55:31.907] [w_helper] [debug] Setting tx_power for device: wlan2 to 1397 mBm
+[2026-07-08 23:55:31.907] [w_helper] [debug] Running command: iw with arguments: [dev, wlan2, set, txpower, fixed, 1397]
+[2026-07-08 23:55:31.907] [default] [info] run command begin [iw dev wlan2 set txpower fixed 1397]
+[2026-07-08 23:55:31.915] [w_helper] [debug] Successfully set tx_power for device: wlan2 to 1397 mBm
+[2026-07-08 23:55:31.915] [default] [debug] Tx power mW: 25 mBm: 1397
+[2026-07-08 23:55:31.915] [wb_streams] [debug] Changing tx power took 8.518000ms
+[2026-07-08 23:55:32.012] [interface] [debug] OHDInterface::created
+[2026-07-08 23:55:32.012] [interface] [debug] get all settings
+[2026-07-08 23:55:32.080] [mavsdk] [debug] Added parameter: InternalParameter{id:(WB_N_CARDS) value:(int32_t,1)}
+[2026-07-08 23:55:32.080] [mavsdk] [debug] Added parameter: InternalParameter{id:(CARD_TYPE_0) value:(int32_t,1)}
+[2026-07-08 23:55:32.080] [mavsdk] [debug] Added parameter: InternalParameter{id:(CARD_TYPE_1) value:(int32_t,0)}
+[2026-07-08 23:55:32.081] [mavsdk] [debug] Added parameter: InternalParameter{id:(CARD_TYPE_2) value:(int32_t,0)}
+[2026-07-08 23:55:32.081] [mavsdk] [debug] Added parameter: InternalParameter{id:(CARD_TYPE_3) value:(int32_t,0)}
+[2026-07-08 23:55:32.081] [mavsdk] [debug] Added parameter: InternalParameter{id:(WB_FREQUENCY) value:(int32_t,5180)}
+[2026-07-08 23:55:32.081] [mavsdk] [debug] Added parameter: InternalParameter{id:(WB_MCS_INDEX) value:(int32_t,2)}
+[2026-07-08 23:55:32.081] [mavsdk] [debug] Added parameter: InternalParameter{id:(WB_CHANNEL_W) value:(int32_t,20)}
+[2026-07-08 23:55:32.081] [mavsdk] [debug] Added parameter: InternalParameter{id:(WB_V_FEC_PERC) value:(int32_t,20)}
+[2026-07-08 23:55:32.081] [mavsdk] [debug] Added parameter: InternalParameter{id:(VARIABLE_BITRATE) value:(int32_t,0)}
+[2026-07-08 23:55:32.081] [mavsdk] [debug] Added parameter: InternalParameter{id:(QP_MAX) value:(int32_t,17)}
+[2026-07-08 23:55:32.081] [mavsdk] [debug] Added parameter: InternalParameter{id:(QP_MIN) value:(int32_t,42)}
+[2026-07-08 23:55:32.081] [mavsdk] [debug] Added parameter: InternalParameter{id:(WB_MAX_D_BZ) value:(int32_t,-1)}
+[2026-07-08 23:55:32.081] [mavsdk] [debug] Added parameter: InternalParameter{id:(WB_V_RATE_PERC) value:(int32_t,20)}
+[2026-07-08 23:55:32.081] [mavsdk] [debug] Added parameter: InternalParameter{id:(MCS_VIA_RC) value:(int32_t,0)}
+[2026-07-08 23:55:32.081] [mavsdk] [debug] Added parameter: InternalParameter{id:(DEV_HIGH_RETR) value:(int32_t,0)}
+[2026-07-08 23:55:32.081] [mavsdk] [debug] Added parameter: InternalParameter{id:(WB_RED_TX) value:(int32_t,0)}
+[2026-07-08 23:55:32.081] [mavsdk] [debug] Added parameter: InternalParameter{id:(WB_ENABLE_RETRA) value:(int32_t,0)}
+[2026-07-08 23:55:32.081] [mavsdk] [debug] Added parameter: InternalParameter{id:(WB_RTX_VIDEO) value:(int32_t,0)}
+[2026-07-08 23:55:32.082] [mavsdk] [debug] Added parameter: InternalParameter{id:(WB_RTX_TELEM) value:(int32_t,0)}
+[2026-07-08 23:55:32.082] [mavsdk] [debug] Added parameter: InternalParameter{id:(WB_RTX_RC) value:(int32_t,0)}
+[2026-07-08 23:55:32.082] [mavsdk] [debug] Added parameter: InternalParameter{id:(WB_RTX_V_MAXMS) value:(int32_t,10)}
+[2026-07-08 23:55:32.082] [mavsdk] [debug] Added parameter: InternalParameter{id:(WB_RTX_T_MAXMS) value:(int32_t,10)}
+[2026-07-08 23:55:32.082] [mavsdk] [debug] Added parameter: InternalParameter{id:(WB_RTX_R_MAXMS) value:(int32_t,10)}
+[2026-07-08 23:55:32.082] [mavsdk] [debug] Added parameter: InternalParameter{id:(WB_RTX_REQ_REP) value:(int32_t,1)}
+[2026-07-08 23:55:32.082] [mavsdk] [debug] Added parameter: InternalParameter{id:(WB_E_STBC) value:(int32_t,0)}
+[2026-07-08 23:55:32.082] [mavsdk] [debug] Added parameter: InternalParameter{id:(WB_E_LDPC) value:(int32_t,0)}
+[2026-07-08 23:55:32.082] [mavsdk] [debug] Added parameter: InternalParameter{id:(WB_E_SHORT_GUARD) value:(int32_t,0)}
+[2026-07-08 23:55:32.082] [mavsdk] [debug] Added parameter: InternalParameter{id:(TX_PWR_LVL) value:(int32_t,-1)}
+[2026-07-08 23:55:32.082] [mavsdk] [debug] Added parameter: InternalParameter{id:(WB_PIT_MODE) value:(int32_t,0)}
+[2026-07-08 23:55:32.082] [mavsdk] [debug] Added parameter: InternalParameter{id:(TX_POWER_I_0) value:(int32_t,10)}
+[2026-07-08 23:55:32.082] [mavsdk] [debug] Added parameter: InternalParameter{id:(TX_POWER_IA_0) value:(int32_t,0)}
+[2026-07-08 23:55:32.082] [mavsdk] [debug] Added parameter: InternalParameter{id:(TX_POWER_MW_0) value:(int32_t,25)}
+[2026-07-08 23:55:32.083] [mavsdk] [debug] Added parameter: InternalParameter{id:(TX_POWER_MWA_0) value:(int32_t,0)}
+[2026-07-08 23:55:32.083] [mavsdk] [debug] Added parameter: InternalParameter{id:(TX_POWER_I_1) value:(int32_t,10)}
+[2026-07-08 23:55:32.083] [mavsdk] [debug] Added parameter: InternalParameter{id:(TX_POWER_IA_1) value:(int32_t,0)}
+[2026-07-08 23:55:32.083] [mavsdk] [debug] Added parameter: InternalParameter{id:(TX_POWER_MW_1) value:(int32_t,25)}
+[2026-07-08 23:55:32.083] [mavsdk] [debug] Added parameter: InternalParameter{id:(TX_POWER_MWA_1) value:(int32_t,0)}
+[2026-07-08 23:55:32.083] [mavsdk] [debug] Added parameter: InternalParameter{id:(TX_POWER_I_2) value:(int32_t,10)}
+[2026-07-08 23:55:32.083] [mavsdk] [debug] Added parameter: InternalParameter{id:(TX_POWER_IA_2) value:(int32_t,0)}
+[2026-07-08 23:55:32.083] [mavsdk] [debug] Added parameter: InternalParameter{id:(TX_POWER_MW_2) value:(int32_t,25)}
+[2026-07-08 23:55:32.083] [mavsdk] [debug] Added parameter: InternalParameter{id:(TX_POWER_MWA_2) value:(int32_t,0)}
+[2026-07-08 23:55:32.083] [mavsdk] [debug] Added parameter: InternalParameter{id:(TX_POWER_I_3) value:(int32_t,10)}
+[2026-07-08 23:55:32.083] [mavsdk] [debug] Added parameter: InternalParameter{id:(TX_POWER_IA_3) value:(int32_t,0)}
+[2026-07-08 23:55:32.083] [mavsdk] [debug] Added parameter: InternalParameter{id:(TX_POWER_MW_3) value:(int32_t,25)}
+[2026-07-08 23:55:32.083] [mavsdk] [debug] Added parameter: InternalParameter{id:(TX_POWER_MWA_3) value:(int32_t,0)}
+[2026-07-08 23:55:32.083] [mavsdk] [debug] Added parameter: InternalParameter{id:(TX_POWER_MW) value:(int32_t,25)}
+[2026-07-08 23:55:32.083] [mavsdk] [debug] Added parameter: InternalParameter{id:(TX_POWER_MW_ARM) value:(int32_t,0)}
+[2026-07-08 23:55:32.083] [mavsdk] [debug] Added parameter: InternalParameter{id:(WIFI_MODE) value:(int32_t,1)}
+[2026-07-08 23:55:32.084] [mavsdk] [debug] Added parameter: InternalParameter{id:(WIFI_IFACES) value:(custom,wlan1(BROADCOM,)}
+[2026-07-08 23:55:32.084] [mavsdk] [debug] Added parameter: InternalParameter{id:(WIFI_HOTSPOT_E) value:(int32_t,1)}
+[2026-07-08 23:55:32.084] [mavsdk] [debug] Added parameter: InternalParameter{id:(WIFI_HS_IFACE) value:(custom,)}
+[2026-07-08 23:55:32.084] [mavsdk] [debug] Added parameter: InternalParameter{id:(WIFI_HS_SSID) value:(custom,)}
+[2026-07-08 23:55:32.084] [mavsdk] [debug] Added parameter: InternalParameter{id:(WIFI_HS_PW) value:(custom,)}
+[2026-07-08 23:55:32.084] [mavsdk] [debug] Added parameter: InternalParameter{id:(WIFI_CL_IFACE) value:(custom,)}
+[2026-07-08 23:55:32.084] [mavsdk] [debug] Added parameter: InternalParameter{id:(WIFI_CL_SSID) value:(custom,)}
+[2026-07-08 23:55:32.084] [mavsdk] [debug] Added parameter: InternalParameter{id:(WIFI_CL_PW) value:(custom,)}
+[2026-07-08 23:55:32.084] [air_tele] [debug] Added parameter component
+[2026-07-08 23:55:32.085] [default] [info] Using settings in [/usr/local/share/openhd/video/air_camera_generic.json]
+[2026-07-08 23:55:32.085] [default] [debug] Waiting for usb camera(s)
+Using mplane plugin for capture 
+Using mplane plugin for capture 
+[2026-07-08 23:55:32.237] [v_air] [debug] OHDVideo::OHDVideo()
+[2026-07-08 23:55:32.237] [default] [info] Using settings in [/usr/local/share/openhd/video/air_camera_generic.json]
+[2026-07-08 23:55:32.238] [default] [info] Using settings in [/usr/local/share/openhd/video/USB_0.json]
+[2026-07-08 23:55:32.238] [v_air] [debug] GStreamerStream for Camera index:0
+[2026-07-08 23:55:32.238] [cam0] [debug] GStreamerStream::GStreamerStream for cam USB
+[2026-07-08 23:55:32.275] [cam0] [debug] GStreamerStream::GStreamerStream done
+[2026-07-08 23:55:32.276] [cam0] [debug] GStreamerStream::setup() begin
+[2026-07-08 23:55:32.276] [audio] [debug] GstAudioStream::stream_once
+[2026-07-08 23:55:32.276] [default] [debug] RPI_HDMI_TO_CSI_USE_V4l2: false
+[2026-07-08 23:55:32.276] [v_air] [debug] OHDVideo::running
+[2026-07-08 23:55:32.276] [default] [warning] Detected USB camera.
+[2026-07-08 23:55:32.276] [audio] [debug] Pipeline: [autoaudiosrc ! queue ! audioconvert ! audio/x-raw,format=S16LE,channels=1,rate=8000 ! audioresample ! alawenc ! rtppcmapay max-ptime=20000000 !  appsink drop=true name=out_appsink wait-on-eos=false]
+[2026-07-08 23:55:32.276] [default] [debug] Pipeline created: v4l2src device=/dev/video0 ! video/x-raw, width=640, height=480, framerate=30/1 ! videoconvert ! queue ! video/x-raw, format=I420 ! x264enc name=swencoder bitrate=2000 speed-preset=ultrafast  tune=zerolatency key-int-max=1 sliced-threads=false threads=2 intra-refresh=false qp_min=2 qp_step=10 ! 
+[2026-07-08 23:55:32.276] [cam0] [debug] Using 1440 for rtp fragmentation
+[2026-07-08 23:55:32.277] [cam0] [debug] Starting pipeline:[v4l2src device=/dev/video0 ! video/x-raw, width=640, height=480, framerate=30/1 ! videoconvert ! queue ! video/x-raw, format=I420 ! x264enc name=swencoder bitrate=2000 speed-preset=ultrafast  tune=zerolatency key-int-max=1 sliced-threads=false threads=2 intra-refresh=false qp_min=2 qp_step=10 ! queue ! h264parse config-interval=-1 ! rtph264pay mtu=1440 !  appsink drop=true name=out_appsink wait-on-eos=false]
+[2026-07-08 23:55:32.276] [mavsdk] [debug] Added parameter: InternalParameter{id:(CAMERA_TYPE) value:(int32_t,10)}
+[2026-07-08 23:55:32.277] [mavsdk] [debug] Added parameter: InternalParameter{id:(RESOLUTION_FPS) value:(custom,640x480@30)}
+[2026-07-08 23:55:32.277] [mavsdk] [debug] Added parameter: InternalParameter{id:(VIDEO_CODEC) value:(int32_t,0)}
+[2026-07-08 23:55:32.277] [mavsdk] [debug] Added parameter: InternalParameter{id:(HIGH_ENCRYPTION) value:(int32_t,0)}
+[2026-07-08 23:55:32.277] [mavsdk] [debug] Added parameter: InternalParameter{id:(STREAMING_E) value:(int32_t,1)}
+[2026-07-08 23:55:32.277] [mavsdk] [debug] Added parameter: InternalParameter{id:(AIR_RECORDING_E) value:(int32_t,0)}
+[2026-07-08 23:55:32.277] [mavsdk] [debug] Added parameter: InternalParameter{id:(FORCE_SW_ENC) value:(int32_t,1)}
+[2026-07-08 23:55:32.277] [mavsdk] [debug] Added parameter: InternalParameter{id:(BITRATE_MBITS) value:(int32_t,2)}
+[2026-07-08 23:55:32.277] [mavsdk] [debug] Added parameter: InternalParameter{id:(KEYFRAME_I) value:(int32_t,1)}
+[2026-07-08 23:55:32.277] [mavsdk] [debug] Added parameter: InternalParameter{id:(INTRA_REFRESH) value:(int32_t,-1)}
+[2026-07-08 23:55:32.278] [mavsdk] [debug] Added parameter: InternalParameter{id:(N_SLICES) value:(int32_t,0)}
+[2026-07-08 23:55:32.278] [air_tele] [debug] Added camera component
+[2026-07-08 23:55:32.278] [mavsdk] [debug] Added parameter: InternalParameter{id:(CAMERA_TYPE) value:(int32_t,255)}
+[2026-07-08 23:55:32.278] [air_tele] [debug] Added camera component
+[2026-07-08 23:55:32.278] [mavsdk] [debug] Added parameter: InternalParameter{id:(AUDIO_ENABLE) value:(int32_t,0)}
+[2026-07-08 23:55:32.278] [air_tele] [debug] Added parameter component
+[2026-07-08 23:55:32.278] [default] [debug] wb_tx using channel:2 debug_mavlink_msg_packet_los:false
+[32mOpenHD was successfully started.[0m
+[2026-07-08 23:55:32.319] [tele_rec] [info] Recording telemetry to /usr/local/share/openhd/telemetry/telemetry20260708T235532.ohd
+[2026-07-08 23:55:32.344] [audio] [debug] GStreamerStream::setup() end
+[2026-07-08 23:55:32.347] [cam0] [debug] GStreamerStream::setup() end
+[2026-07-08 23:55:32.347] [default] [info] Got bitrate control for camera USB, current:2000
+[2026-07-08 23:55:32.347] [cam0] [debug] GStreamerStream::start()
+[2026-07-08 23:55:32.347] [default] [debug] added gst bus watch
+[API:aml_v4l2src_connect:271]Enter, devname : /dev/video0
+driver : uvcvideo
+device : Innomaker-U20CAM-1080p-S1: Inno
+bus_info : usb-xhci-hcd.0.auto-1.1.2
+version : 331639
+strcmp cap.driver: uvcvideo
+[API:aml_v4l2src_connect:298]Exit, USB camera
+devname : /dev/video0
+driver : uvcvideo
+device : Innomaker-U20CAM-1080p-S1: Inno
+bus_info : usb-xhci-hcd.0.auto-1.1.2
+version : 331639
+error tvin-port use -1 
+[API:aml_v4l2src_streamon:373]Enter
+[API:aml_v4l2src_streamon:376]Exit
+[2026-07-08 23:55:32.351] [cam0] [debug] State change ret:ASYNC
+[2026-07-08 23:55:32.360] [audio] [debug] State change ret:ASYNC
+[2026-07-08 23:55:32.951] [cam0] [debug] Gst state: ret:SUCCESS state:PLAYING pending:VOID_PENDING ok_streaming:true
+[2026-07-08 23:55:41.320] [wb_streams] [debug] Telemetry queue jam, dropped 32
+[2026-07-08 23:55:43.016] [cam0] [warning] Restarting camera due to no frame after 10 seconds
+[2026-07-08 23:55:43.017] [cam0] [debug] Restart requested, restarting
+[2026-07-08 23:55:43.017] [cam0] [debug] GStreamerStream::stop()
+[2026-07-08 23:55:43.018] [default] [debug] State changed to PAUSED result NO PREROLL
+[2026-07-08 23:55:43.018] [cam0] [debug] Gst state: ret:NO PREROLL state:PAUSED pending:VOID_PENDING ok_streaming:false
+[2026-07-08 23:55:43.018] [cam0] [debug] GStreamerStream::cleanup_pipe() begin
+[2026-07-08 23:55:43.018] [default] [debug] Unref bitrate control element begin
+[2026-07-08 23:55:43.018] [default] [debug] Unref bitrate control element end
+[2026-07-08 23:55:43.018] [default] [debug] Unref appsink begin
+[2026-07-08 23:55:43.018] [default] [debug] Unref appsink end
+[API:aml_v4l2src_streamoff:381]Enter
+[API:aml_v4l2src_streamoff:384]Exit
+[API:aml_v4l2src_disconnect:363]Enter
+change_divide_framerate, L69, dev , change_frame 0
+[API:aml_v4l2src_disconnect:368]Exit
+[2026-07-08 23:55:49.350] [wb_streams] [debug] Telemetry queue jam, dropped 32
+[2026-07-08 23:55:57.379] [wb_streams] [debug] Telemetry queue jam, dropped 32
+[2026-07-08 23:56:05.408] [wb_streams] [debug] Telemetry queue jam, dropped 32
+[2026-07-08 23:56:13.438] [wb_streams] [debug] Telemetry queue jam, dropped 32
+[2026-07-08 23:56:21.471] [wb_streams] [debug] Telemetry queue jam, dropped 32
+[2026-07-08 23:56:29.502] [wb_streams] [debug] Telemetry queue jam, dropped 32
+[2026-07-08 23:56:37.532] [wb_streams] [debug] Telemetry queue jam, dropped 32
+[2026-07-08 23:56:45.562] [wb_streams] [debug] Telemetry queue jam, dropped 32
+[2026-07-08 23:56:53.594] [wb_streams] [debug] Telemetry queue jam, dropped 32
+[2026-07-08 23:57:01.625] [wb_streams] [debug] Telemetry queue jam, dropped 32
+[2026-07-08 23:57:09.656] [wb_streams] [debug] Telemetry queue jam, dropped 32
+[2026-07-08 23:57:17.688] [wb_streams] [debug] Telemetry queue jam, dropped 32
+[2026-07-08 23:57:25.719] [wb_streams] [debug] Telemetry queue jam, dropped 32
+[2026-07-08 23:57:33.751] [wb_streams] [debug] Telemetry queue jam, dropped 32
+[2026-07-08 23:57:41.783] [wb_streams] [debug] Telemetry queue jam, dropped 32
+[2026-07-08 23:57:49.815] [wb_streams] [debug] Telemetry queue jam, dropped 32
+[2026-07-08 23:57:57.846] [wb_streams] [debug] Telemetry queue jam, dropped 32
+[2026-07-08 23:58:05.876] [wb_streams] [debug] Telemetry queue jam, dropped 32
+[2026-07-08 23:58:13.905] [wb_streams] [debug] Telemetry queue jam, dropped 32
+[2026-07-08 23:58:21.936] [wb_streams] [debug] Telemetry queue jam, dropped 32
+[2026-07-08 23:58:25.524] [default] [debug] State changed to NULL result SUCCESS
+[2026-07-08 23:58:25.525] [cam0] [debug] GStreamerStream::cleanup_pipe() end
+[2026-07-08 23:58:25.525] [cam0] [debug] Terminating pipeline took 162508ms
+[2026-07-08 23:58:25.525] [cam0] [debug] GStreamerStream::setup() begin
+[2026-07-08 23:58:25.525] [default] [debug] RPI_HDMI_TO_CSI_USE_V4l2: false
+[2026-07-08 23:58:25.525] [default] [warning] Detected USB camera.
+[2026-07-08 23:58:25.526] [default] [debug] Pipeline created: v4l2src device=/dev/video0 ! video/x-raw, width=640, height=480, framerate=30/1 ! videoconvert ! queue ! video/x-raw, format=I420 ! x264enc name=swencoder bitrate=2000 speed-preset=ultrafast  tune=zerolatency key-int-max=1 sliced-threads=false threads=2 intra-refresh=false qp_min=2 qp_step=10 ! 
+[2026-07-08 23:58:25.526] [cam0] [debug] Using 1440 for rtp fragmentation
+[2026-07-08 23:58:25.526] [cam0] [debug] Starting pipeline:[v4l2src device=/dev/video0 ! video/x-raw, width=640, height=480, framerate=30/1 ! videoconvert ! queue ! video/x-raw, format=I420 ! x264enc name=swencoder bitrate=2000 speed-preset=ultrafast  tune=zerolatency key-int-max=1 sliced-threads=false threads=2 intra-refresh=false qp_min=2 qp_step=10 ! queue ! h264parse config-interval=-1 ! rtph264pay mtu=1440 !  appsink drop=true name=out_appsink wait-on-eos=false]
+[2026-07-08 23:58:25.539] [cam0] [debug] GStreamerStream::setup() end
+[2026-07-08 23:58:25.539] [default] [info] Got bitrate control for camera USB, current:2000
+[2026-07-08 23:58:25.540] [cam0] [debug] GStreamerStream::start()
+[2026-07-08 23:58:25.540] [default] [debug] added gst bus watch
+[API:aml_v4l2src_connect:271]Enter, devname : /dev/video0
+driver : uvcvideo
+device : Innomaker-U20CAM-1080p-S1: Inno
+bus_info : usb-xhci-hcd.0.auto-1.1.2
+version : 331639
+strcmp cap.driver: uvcvideo
+[API:aml_v4l2src_connect:298]Exit, USB camera
+devname : /dev/video0
+driver : uvcvideo
+device : Innomaker-U20CAM-1080p-S1: Inno
+bus_info : usb-xhci-hcd.0.auto-1.1.2
+version : 331639
+error tvin-port use -1 
+[API:aml_v4l2src_streamon:373]Enter
+[API:aml_v4l2src_streamon:376]Exit
+[2026-07-08 23:58:25.542] [cam0] [debug] State change ret:ASYNC
+Got SIGTERM, exiting
