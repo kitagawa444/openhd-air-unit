@@ -8,6 +8,10 @@ LOG_FILE="${OPENHD_LOG_FILE:-$REPO_DIR/logs/openhd_air_live.log}"
 
 printf '%s\n' '--- systemctl openhd-sys-utils.service ---'
 systemctl status openhd-sys-utils.service --no-pager -l || true
+printf '\n%s\n' '--- systemctl spinal-agent.service ---'
+systemctl status spinal-agent.service --no-pager -l || true
+printf '\n%s\n' '--- systemctl spinal-openhd-telemetry-bridge.service ---'
+systemctl status spinal-openhd-telemetry-bridge.service --no-pager -l || true
 printf '\n%s\n' '--- iw dev ---'
 iw dev
 printf '\n%s\n' '--- iwconfig ---'
@@ -23,7 +27,7 @@ nmcli device status || true
 printf '\n%s\n' '--- selected card ---'
 printf '%s\n' "$CARD"
 printf '\n%s\n' '--- processes ---'
-ps -eo pid,ppid,%cpu,%mem,cmd | grep -E 'openhd|openhd_sys_utils' | grep -v grep || true
+ps -eo pid,ppid,%cpu,%mem,cmd | grep -E 'openhd|openhd_sys_utils|micro_ros_agent|ros2 launch spinal' | grep -v grep || true
 printf '\n%s\n' '--- UDP sockets ---'
 ss -ulpn | grep -E '14550|14551|5600|58' || true
 printf '\n%s\n' '--- txrx.key ---'

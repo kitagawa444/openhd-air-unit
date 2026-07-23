@@ -1,0 +1,22 @@
+[Unit]
+Description=spinal micro-ROS agent for the flight controller
+After=network.target
+
+[Service]
+Type=simple
+User=khadas
+Group=khadas
+SupplementaryGroups=dialout
+Environment=HOME=/home/khadas
+Environment=SPINAL_WORKSPACE=/home/khadas/ros2/aerial_robot_base_ws
+Environment=SPINAL_DEVICE=/dev/flight_controller
+Environment=SPINAL_BAUDRATE=921600
+Environment=SPINAL_VERBOSITY=6
+ExecStart=/home/khadas/openhd-air-unit/scripts/run-spinal-agent-foreground.sh
+Restart=on-failure
+RestartSec=2
+StandardOutput=append:/home/khadas/openhd-air-unit/logs/spinal_agent.log
+StandardError=inherit
+
+[Install]
+WantedBy=multi-user.target

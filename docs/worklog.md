@@ -67,6 +67,17 @@ Created or applied:
 - Captured representative logs under [logs](../logs)
 - Created this standalone air-side git repository
 
+### 8. ROS 2 raw flight-controller bridge
+
+- Confirmed `/dev/flight_controller` points to `/dev/ttyUSB0`
+- Confirmed user `khadas` has `dialout` access to the serial device
+- Used the existing `spinal` launch entry point `agent_launch.py`
+- Rebuilt `spinal` with `colcon build --packages-select spinal --symlink-install`
+- Added a systemd-managed micro-ROS agent using `/dev/flight_controller` at `921600` baud
+- Added helper scripts to start, stop, and combine the ROS 2 bridge with the OpenHD air process
+- Added a ROS-to-MAVLink telemetry bridge at `/tmp/openhd_fc_uart` for OpenHD
+- Added a simulated IMU fallback so QOpenHD can test its artificial horizon before live IMU data is available
+
 ## Verification Results
 
 ### Current startup behavior
@@ -88,6 +99,13 @@ Verified:
 - `/boot/OpenHD/air.txt` exists
 - current OpenHD Wi-Fi card is `wlan2`
 - current camera device is `/dev/video0`
+
+### ROS 2 bridge
+
+- `spinal-agent.service` is active and runs `ros2 launch spinal agent_launch.py dev:=/dev/flight_controller`
+- micro-ROS agent has the serial device open
+- During setup verification, the flight controller had not yet created a micro-ROS client session, so only `/parameter_events` and `/rosout` were visible; raw topics appear after the client connects
+- Verified `ATTITUDE` and `HIGHRES_IMU` MAVLink frames are emitted through the OpenHD FC UART PTY when live IMU data is unavailable
 
 ### Residual issue still seen in some runs
 

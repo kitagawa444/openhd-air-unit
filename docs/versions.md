@@ -9,6 +9,17 @@
 - DKMS module: `rtl88x2bu/5.13.1-git`
 - txrx.key sha256: `4e832f0c7c367d8eaab552c3d7bd80cef6edd04a3eba03f427618d1043f98781`
 
+## ROS 2 Flight-Controller Bridge
+
+- ROS 2 distribution: Humble
+- Workspace: `~/ros2/aerial_robot_base_ws`
+- Serial device: `/dev/flight_controller` -> `/dev/ttyUSB0`
+- Transport: micro-ROS serial at `921600` baud
+- Launch entry point: `ros2 launch spinal agent_launch.py dev:=/dev/flight_controller`
+- Service definition: [configs/spinal-agent.service](../configs/spinal-agent.service)
+- ROS-to-MAVLink service definition: [configs/spinal-openhd-telemetry-bridge.service](../configs/spinal-openhd-telemetry-bridge.service)
+- OpenHD FC UART PTY: `/tmp/openhd_fc_uart`
+
 ## Upstream Repositories
 
 ### OpenHD

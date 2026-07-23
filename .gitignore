@@ -3,3 +3,6 @@
 *~
 core
 logs/*.core
+logs/spinal_agent.log
+logs/spinal_openhd_telemetry_bridge.log
+logs/openhd_air_launcher.log

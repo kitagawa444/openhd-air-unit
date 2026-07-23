@@ -1,0 +1,21 @@
+[Unit]
+Description=spinal ROS 2 to OpenHD MAVLink telemetry bridge
+After=spinal-agent.service
+Wants=spinal-agent.service
+
+[Service]
+Type=simple
+User=khadas
+Group=khadas
+SupplementaryGroups=dialout
+Environment=HOME=/home/khadas
+Environment=SPINAL_WORKSPACE=/home/khadas/ros2/aerial_robot_base_ws
+Environment=OPENHD_FC_UART=/tmp/openhd_fc_uart
+ExecStart=/home/khadas/openhd-air-unit/scripts/run-spinal-openhd-telemetry-bridge-foreground.sh
+Restart=on-failure
+RestartSec=2
+StandardOutput=append:/home/khadas/openhd-air-unit/logs/spinal_openhd_telemetry_bridge.log
+StandardError=inherit
+
+[Install]
+WantedBy=multi-user.target

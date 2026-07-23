@@ -63,6 +63,73 @@ This script:
 ~/openhd-air-unit/scripts/stop-air-openhd.sh
 ```
 
+## Start Raw Flight-Controller ROS 2 Bridge
+
+The flight controller is exposed as `/dev/flight_controller` and the spinal
+micro-ROS agent uses it at `921600` baud. The helper installs and starts a
+`systemd` service, so it continues running after the terminal closes:
+
+```bash
+~/openhd-air-unit/scripts/start-spinal-agent.sh
+```
+
+The equivalent ROS command is:
+
+```bash
+source /opt/ros/humble/setup.bash
+source ~/ros2/aerial_robot_base_ws/install/setup.bash
+ros2 launch spinal agent_launch.py dev:=/dev/flight_controller
+```
+
+Start the agent and then OpenHD together with:
+
+```bash
+~/openhd-air-unit/scripts/start-air-with-spinal.sh
+```
+
+## QOpenHD Telemetry Bridge
+
+`start-air-with-spinal.sh` also starts a ROS 2 to MAVLink bridge before OpenHD.
+It sends the following data to QOpenHD through OpenHD's FC UART PTY:
+
+- `HEARTBEAT` at 1 Hz
+- `ATTITUDE` and `HIGHRES_IMU` at 20 Hz
+- `SYS_STATUS` and `BATTERY_STATUS` at 2 Hz
+- `GPS_RAW_INT` at 5 Hz
+- `ESC_TELEMETRY_1_TO_4` at 2 Hz
+
+Live ROS data from `/imu`, `/battery_voltage_status`, `/gps`, and `/esc_telem`
+takes priority. If `/imu` is absent or older than two seconds, the bridge sends
+a clearly test-only smooth roll/pitch motion (20 degree roll, 12 degree pitch)
+so QOpenHD's artificial horizon visibly moves. Do not use the simulated values
+for flight decisions.
+
+Start or inspect only this bridge with:
+
+```bash
+~/openhd-air-unit/scripts/start-spinal-openhd-telemetry-bridge.sh
+systemctl status spinal-openhd-telemetry-bridge.service --no-pager
+```
+
+The PTY consumed by OpenHD is `/tmp/openhd_fc_uart`; the bridge log is
+`logs/spinal_openhd_telemetry_bridge.log`.
+
+Stop only the ROS 2 agent with:
+
+```bash
+~/openhd-air-unit/scripts/stop-spinal-agent.sh
+```
+
+Check live raw topics after the flight controller connects:
+
+```bash
+source /opt/ros/humble/setup.bash
+source ~/ros2/aerial_robot_base_ws/install/setup.bash
+ros2 topic list -t
+```
+
+The agent log is written to `logs/spinal_agent.log`.
+
 ## Check State
 
 ```bash
@@ -77,6 +144,8 @@ This prints:
 - loaded Wi-Fi driver modules
 - active NetworkManager connections
 - relevant OpenHD processes and UDP sockets
+- active spinal micro-ROS agent process
+- spinal ROS-to-OpenHD telemetry bridge service
 - current `txrx.key` hash
 - current air-role boot markers
 - tail of the latest captured log
